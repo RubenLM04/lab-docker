@@ -1,0 +1,9 @@
+FROM python:3.11-slim
+
+RUN pip install jupyter numpy numba
+
+WORKDIR /app
+
+COPY reduc-operation-array-par-alumno09.ipynb /app/
+
+CMD ["ipython", "/app/reduc-operation-array-par-alumno09.ipynb", "--", "--value", "100000", "--numNuc", "2"]
